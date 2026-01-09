@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora de Tamaño de Muestra</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: -webkit-linear-gradient(181deg, #000000,#0e014b);          
+            background: linear-gradient(181deg, #000000,#0e014b);  
+        }
+
+            input,
+        select {
+            width: 100%;
+            padding: 6px;
+            margin-top: 5px;
+        }
+
+        button {
+            margin-top: 15px;
+            width: 100%;
+            padding: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .info { 
+            margin-top: 20px;
+            background: #141313;
+            padding: 15px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .resultado {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Calculadora de Tamaño de Muestra</h1>
+
+        <label>Tipo de estimación:</label>
+        <select id="tipo">
+            <option value="media">Media</option>
+            <option value="proporcion">Proporción</option>
+        </select>
+
+        <!-- <label>Nivel de confianza:</label>
+        <select id="confianza">
+            <option value="1.645">90%</option>
+            <option value="1.96">95%</option>
+            <option value="2.576">99%</option>
+        </select> -->
+        <label>Nivel de confianza (%):</label>
+        <input type="number" id="confianza" min="0" max="100" step="0.1"  value="95" placeholder="Ej: 95" 
+         oninput="validarConfianza(this)" required>
+
+        <!-- Inputs para MEDIA -->
+        <div id="mediaInputs">
+            <label>Desviación estándar estimada (σ):</label>
+            <input type="number" id="sigma" step="any">
+
+            <label>Margen de error máximo (E):</label>
+            <input type="number" id="errorMedia" step="any">
+        </div>
+
+        <!-- Inputs para PROPORCIÓN -->
+        <div id="proporcionInputs" style="display:none">
+            <label>Proporción estimada (p):</label>
+            <input type="number" id="p" step="any" value="0.5">
+
+            <label>Margen de error máximo (E):</label>
+            <input type="number" id="errorProp" step="any">
+        </div>
+
+        <button onclick="calcular()">Calcular tamaño de muestra</button>
+        <div id="mensaje" class="mensaje"></div>
+
+        <div class="resultado" id="resultado"></div>
+
+        <div class="info">
+            <h3>Fórmula utilizada</h3>
+            <p id="formula">—</p>
+
+            <h3>Supuestos del modelo</h3>
+            <ul>
+                <li>Aproximación normal (Teorema del Límite Central).</li>
+                <li>Observaciones independientes.</li>
+                <li>Varianza poblacional conocida o estimada a partir de una muestra piloto.</li>
+            </ul>
+
+            <p id="redondeo"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <div id="overlay" class="overlay"></div>
+
+<div id="modal" class="modal">
+  <div class="shark">🦈</div>
+  <h2 id="modalTitulo">Aviso</h2>
+  <p id="modalTexto"></p>
+  <button onclick="cerrarModal()">Entendido</button>
+</div>
+
+
+</body>
+
+</html>
